@@ -1,0 +1,130 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+
+@define-color bg      #170506;
+@define-color bg_alt  #2A1213;
+@define-color fg      #D8C4C4;
+@define-color dim     #978585;
+@define-color frame   #8F686A;
+@define-color cursor  #B0585C;
+@define-color select  #8F686A;
+
+@define-color theme_bg_color @bg;
+@define-color theme_base_color @bg;
+@define-color theme_fg_color @fg;
+@define-color theme_text_color @fg;
+@define-color theme_selected_bg_color @select;
+@define-color theme_selected_fg_color @bg;
+@define-color insensitive_bg_color @bg;
+@define-color borders #59393B;
+@define-color theme_unfocused_bg_color @bg;
+@define-color theme_unfocused_base_color @bg;
+@define-color theme_unfocused_fg_color @fg;
+@define-color theme_unfocused_text_color @fg;
+@define-color theme_unfocused_selected_bg_color #59393B;
+@define-color theme_unfocused_selected_fg_color @fg;
+@define-color unfocused_insensitive_color @dim;
+@define-color unfocused_borders #59393B;
+
+* {
+  font-family: "IPAMincho", serif;
+  font-size: 11pt;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  outline-width: 0;
+}
+
+window, dialog, .background { background-color: @bg; color: @fg; }
+
+headerbar, .titlebar { background: @bg; border: none; border-bottom: 2px solid @frame; }
+toolbar, .toolbar, menubar { background: @bg; border: none; padding: 0; }
+statusbar, .statusbar { background: @bg; color: @dim; border-top: 1px solid #59393B; }
+
+button, button.flat, toolbar button {
+  background: transparent; border: 1px solid transparent; color: @fg; padding: 2px 6px;
+}
+button:hover { background: @bg_alt; border-color: @frame; }
+button:checked, button:active { background: @select; color: @bg; }
+
+entry {
+  background: @bg_alt; color: @fg; caret-color: @cursor;
+  border: 1px solid #59393B; padding: 2px 6px; min-height: 0;
+}
+entry:focus { border-color: @frame; }
+entry selection, selection { background: @select; color: @bg; }
+
+treeview, iconview, .view { background: @bg; color: @fg; }
+treeview.view { padding: 0; }
+treeview.view:selected, iconview:selected, .view:selected {
+  background: @select; color: @bg;
+}
+treeview.view:selected:backdrop { background: #59393B; color: @fg; }
+treeview.view:hover { background: @bg_alt; }
+
+treeview.view header button, treeview.view header button:active {
+  background: @bg_alt; color: @dim; border: none; border-bottom: 1px solid #59393B;
+  padding: 0 6px; min-height: 0;
+}
+treeview.view.rubberband, iconview.rubberband { border: 1px solid @cursor; background: alpha(@cursor, .2); }
+
+scrollbar, scrollbar trough { background: @bg; border: none; }
+scrollbar slider { background: #59393B; min-width: 6px; min-height: 6px; border: none; }
+scrollbar slider:hover { background: @frame; }
+
+menu, .popup, popover, popover.background, tooltip {
+  background: @bg; color: @fg; border: 2px solid @frame;
+}
+menuitem:hover, menuitem:selected { background: @select; color: @bg; }
+menuitem, modelbutton { padding: 2px 8px; }
+tooltip { padding: 2px 4px; }
+separator { background: #59393B; min-height: 1px; min-width: 1px; }
+
+paned > separator { background: #59393B; }
+notebook, notebook > header { background: @bg; border: none; }
+notebook > header > tabs > tab { background: @bg; color: @dim; border: none; padding: 2px 8px; }
+notebook > header > tabs > tab:checked { background: @bg_alt; color: @fg; border-bottom: 2px solid @frame; }
+
+placessidebar, placessidebar .sidebar, .sidebar { background: @bg; color: @fg; border-color: #59393B; }
+placessidebar row { padding: 2px 4px; }
+placessidebar row:hover { background: @bg_alt; }
+placessidebar row:selected, placessidebar row:selected:focus, row:selected {
+  background: @select; color: @bg;
+}
+placessidebar row:selected image, row:selected label { color: @bg; }
+button.suggested-action, button.suggested-action:disabled {
+  background: @select; color: @bg; border-color: @select;
+}
+button.suggested-action:disabled { background: transparent; color: @dim; border-color: #59393B; }
+button.suggested-action:hover:not(:disabled) { background: @cursor; border-color: @cursor; }
+pathbar button, .path-bar button { padding: 0 6px; }
+
+window:backdrop, dialog:backdrop, .background:backdrop { background-color: @bg; color: @fg; }
+headerbar:backdrop, .titlebar:backdrop { background: @bg; color: @fg; border-bottom-color: @frame; }
+toolbar:backdrop, .toolbar:backdrop, menubar:backdrop { background: @bg; color: @fg; }
+statusbar:backdrop, .statusbar:backdrop { background: @bg; color: @dim; }
+entry:backdrop { background: @bg_alt; color: @fg; border-color: #59393B; }
+button:backdrop { background: transparent; color: @fg; border-color: transparent; }
+treeview.view:backdrop, iconview:backdrop, .view:backdrop { background: @bg; color: @fg; }
+treeview.view header button:backdrop { background: @bg_alt; color: @dim; }
+treeview.view header button:hover { background: #59393B; color: @fg; }
+placessidebar:backdrop, placessidebar .sidebar:backdrop, .sidebar:backdrop { background: @bg; color: @fg; }
+placessidebar row:selected:backdrop, row:selected:backdrop { background: #59393B; color: @fg; }
+scrollbar:backdrop, scrollbar trough:backdrop { background: @bg; }
+scrollbar slider:backdrop { background: #59393B; }
+label:backdrop, image:backdrop { color: @fg; }
+button.suggested-action:backdrop { background: @select; color: @bg; border-color: @select; }
+button.suggested-action:disabled:backdrop { background: transparent; color: @dim; border-color: #59393B; }
+treeview header button:backdrop label, treeview header button:backdrop { color: @dim; }
+treeview header button label { color: @dim; }
+
+window.csd > .titlebar, dialog.csd > .titlebar, messagedialog .titlebar,
+window.csd > .titlebar:backdrop, dialog.csd > .titlebar:backdrop,
+messagedialog .titlebar:backdrop { background: @bg; border: none; }
+decoration, decoration:backdrop { border-radius: 0; box-shadow: none; }
+window.csd, messagedialog.csd { border-radius: 0; }
+messagedialog.csd.background, messagedialog .dialog-action-area button,
+messagedialog .dialog-action-area button:first-child,
+messagedialog .dialog-action-area button:last-child { border-radius: 0; }
+check, radio { background: @bg_alt; border: 1px solid #59393B; color: @fg; -gtk-icon-source: none; }
+check:checked, radio:checked { background: @select; border-color: @select; }

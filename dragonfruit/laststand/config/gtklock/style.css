@@ -1,0 +1,50 @@
+* {
+  font-family: "IPAMincho"; font-size: 15px;
+  border-radius: 0; box-shadow: none; text-shadow: none;
+  -gtk-icon-shadow: none; outline: none;
+}
+
+window { background-color: transparent; color: #D8C4C4; }
+label { color: #D8C4C4; }
+
+#info-box {
+  background: #0F0202; border: 1px solid #8F686A; padding: 5px 16px;
+  margin-bottom: 14px;
+}
+#date-label { color: #978585; }
+#body-grid {
+  background: #170506;
+  border: 3px solid #8F686A;
+  box-shadow: 0 0 0 3px #0F0202;
+  padding: 20px 28px 22px 28px;
+}
+#input-label {
+  color: #8F686A; font-size: 19px; letter-spacing: 6px; margin-right: 10px;
+}
+entry {
+  background: #2A1213; color: #D8C4C4;
+  border: 1px solid #59393B; min-height: 28px; padding: 0 10px;
+}
+entry:focus { border-color: #8F686A; }
+entry selection { background: #59393B; color: #D8C4C4; }
+#unlock-button {
+  background: #0F0202; color: #978585;
+  border: 1px solid #59393B; min-height: 28px; padding: 0 16px;
+}
+#unlock-button:hover { color: #D8C4C4; border-color: #8F686A; }
+#error-label, #warning-label { color: #CF7A7E; }
+
+@keyframes lock-in {
+  from { margin-top: -1000px; margin-bottom: 1000px; }
+  to   { margin-top: 0; margin-bottom: 0; }
+}
+
+window:not(.hidden) #window-box {
+  animation: lock-in 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+window.hidden #window-box { margin-top: -1000px; margin-bottom: 1000px; }
+
+window.leaving #window-box {
+  margin-top: -2400px; margin-bottom: 2600px;
+  transition: margin 420ms cubic-bezier(0.5, 0, 0.75, 0);
+}

@@ -1,0 +1,18 @@
+--- a/render.c	2026-11-19 23:51:08.465879325 -0500
++++ b/render.c	2026-11-19 23:52:24.559077430 -0500
+@@ -267,6 +267,15 @@
+ 	cairo_set_operator(cairo, CAIRO_OPERATOR_SOURCE);
+ 	cairo_set_line_width(cairo, style->border_size * scale);
+ 	cairo_stroke(cairo);
++	if (style->border_size >= 3) {
++		cairo_append_path(cairo, border_path);
++		set_source_u32(cairo, style->colors.background);
++		cairo_stroke(cairo);
++		cairo_append_path(cairo, border_path);
++		set_source_u32(cairo, style->colors.border);
++		cairo_set_line_width(cairo, (style->border_size - 2) * scale);
++		cairo_stroke(cairo);
++	}
+ 	cairo_restore(cairo);
+ 
+ 	cairo_path_destroy(border_path);

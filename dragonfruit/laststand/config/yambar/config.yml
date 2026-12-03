@@ -1,0 +1,168 @@
+# yambar conf
+
+ground: &ground 0F0202FF
+rose: &rose 8F686AFF
+text: &text D8C4C4FF
+dim: &dim 978585FF
+off: &off 59393BFF
+
+frame: &frame
+  stack:
+    - background: {color: *ground}
+    - overline: {size: 1, color: *rose}
+    - underline: {size: 1, color: *rose}
+
+bar:
+  location: bottom
+  height: 28
+  layer: top
+  background: 00000000
+  font: IPAMincho:pixelsize=15
+  foreground: *text
+  spacing: 0
+  border: {bottom-margin: 10}
+
+  center:
+    - label:
+        content: {empty: {left-margin: 1, deco: {background: {color: *rose}}}}
+    - label:
+        content:
+          string: {text: 始, foreground: *dim, margin: 16, deco: *frame, on-click: fuzzel}
+    - label:
+        content: {empty: {left-margin: 1, deco: {stack: [{background: {color: *off}}, {overline: {size: 1, color: *rose}}, {underline: {size: 1, color: *rose}}]}}}
+
+    # window tags
+    - script:
+        path: ~/.config/yambar/scripts/tags.py
+        args: [watch]
+        content:
+          list:
+            spacing: 0
+            left-margin: 8
+            right-margin: 8
+            deco: *frame
+            items:
+              - map:
+                  default: {empty: {}}
+                  conditions:
+                    s0 == closed: {string: {text: "{t0}", foreground: *off, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 0", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 0", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 0"}}}
+                    s0 == open: {string: {text: "{t0}", foreground: *dim, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 0", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 0", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 0"}}}
+                    s0 == active: {string: {text: "{t0}", foreground: *text, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 0", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 0", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 0"}}}
+              - map:
+                  default: {empty: {}}
+                  conditions:
+                    s1 == closed: {string: {text: "{t1}", foreground: *off, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 1", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 1", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 1"}}}
+                    s1 == open: {string: {text: "{t1}", foreground: *dim, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 1", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 1", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 1"}}}
+                    s1 == active: {string: {text: "{t1}", foreground: *text, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 1", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 1", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 1"}}}
+              - map:
+                  default: {empty: {}}
+                  conditions:
+                    s2 == closed: {string: {text: "{t2}", foreground: *off, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 2", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 2", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 2"}}}
+                    s2 == open: {string: {text: "{t2}", foreground: *dim, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 2", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 2", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 2"}}}
+                    s2 == active: {string: {text: "{t2}", foreground: *text, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 2", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 2", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 2"}}}
+              - map:
+                  default: {empty: {}}
+                  conditions:
+                    s3 == closed: {string: {text: "{t3}", foreground: *off, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 3", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 3", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 3"}}}
+                    s3 == open: {string: {text: "{t3}", foreground: *dim, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 3", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 3", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 3"}}}
+                    s3 == active: {string: {text: "{t3}", foreground: *text, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 3", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 3", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 3"}}}
+              - map:
+                  default: {empty: {}}
+                  conditions:
+                    s4 == closed: {string: {text: "{t4}", foreground: *off, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 4", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 4", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 4"}}}
+                    s4 == open: {string: {text: "{t4}", foreground: *dim, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 4", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 4", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 4"}}}
+                    s4 == active: {string: {text: "{t4}", foreground: *text, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 4", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 4", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 4"}}}
+              - map:
+                  default: {empty: {}}
+                  conditions:
+                    s5 == closed: {string: {text: "{t5}", foreground: *off, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 5", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 5", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 5"}}}
+                    s5 == open: {string: {text: "{t5}", foreground: *dim, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 5", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 5", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 5"}}}
+                    s5 == active: {string: {text: "{t5}", foreground: *text, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 5", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 5", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 5"}}}
+              - map:
+                  default: {empty: {}}
+                  conditions:
+                    s6 == closed: {string: {text: "{t6}", foreground: *off, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 6", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 6", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 6"}}}
+                    s6 == open: {string: {text: "{t6}", foreground: *dim, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 6", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 6", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 6"}}}
+                    s6 == active: {string: {text: "{t6}", foreground: *text, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 6", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 6", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 6"}}}
+              - map:
+                  default: {empty: {}}
+                  conditions:
+                    s7 == closed: {string: {text: "{t7}", foreground: *off, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 7", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 7", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 7"}}}
+                    s7 == open: {string: {text: "{t7}", foreground: *dim, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 7", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 7", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 7"}}}
+                    s7 == active: {string: {text: "{t7}", foreground: *text, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 7", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 7", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 7"}}}
+              - map:
+                  default: {empty: {}}
+                  conditions:
+                    s8 == closed: {string: {text: "{t8}", foreground: *off, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 8", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 8", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 8"}}}
+                    s8 == open: {string: {text: "{t8}", foreground: *dim, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 8", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 8", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 8"}}}
+                    s8 == active: {string: {text: "{t8}", foreground: *text, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 8", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 8", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 8"}}}
+              - map:
+                  default: {empty: {}}
+                  conditions:
+                    s9 == closed: {string: {text: "{t9}", foreground: *off, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 9", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 9", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 9"}}}
+                    s9 == open: {string: {text: "{t9}", foreground: *dim, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 9", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 9", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 9"}}}
+                    s9 == active: {string: {text: "{t9}", foreground: *text, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 9", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 9", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 9"}}}
+              - map:
+                  default: {empty: {}}
+                  conditions:
+                    s10 == closed: {string: {text: "{t10}", foreground: *off, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 10", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 10", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 10"}}}
+                    s10 == open: {string: {text: "{t10}", foreground: *dim, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 10", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 10", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 10"}}}
+                    s10 == active: {string: {text: "{t10}", foreground: *text, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 10", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 10", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 10"}}}
+              - map:
+                  default: {empty: {}}
+                  conditions:
+                    s11 == closed: {string: {text: "{t11}", foreground: *off, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 11", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 11", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 11"}}}
+                    s11 == open: {string: {text: "{t11}", foreground: *dim, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 11", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 11", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 11"}}}
+                    s11 == active: {string: {text: "{t11}", foreground: *text, margin: 4, on-click: {left: "/home/cathaysia/.config/yambar/scripts/tags.py focus 11", right: "/home/cathaysia/.config/yambar/scripts/tags.py new 11", middle: "/home/cathaysia/.config/yambar/scripts/tags.py close 11"}}}
+    - label:
+        content: {empty: {left-margin: 1, deco: {stack: [{background: {color: *off}}, {overline: {size: 1, color: *rose}}, {underline: {size: 1, color: *rose}}]}}}
+
+    - pipewire:
+        content:
+          map:
+            conditions:
+              type == sink:
+                map:
+                  conditions:
+                    muted: {string: {text: "vol --", foreground: *dim, margin: 16, deco: *frame, on-click: &volclick {left: "~/.config/yambar/scripts/panel.py volume foot -o pad=11x11 --app-id=panel-volume wiremix", right: "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", wheel-up: "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+", wheel-down: "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%-"}}}
+                    ~muted: {string: {text: "vol {cubic_volume}", margin: 16, deco: *frame, on-click: *volclick}}
+    - label:
+        content: {empty: {left-margin: 1, deco: {stack: [{background: {color: *off}}, {overline: {size: 1, color: *rose}}, {underline: {size: 1, color: *rose}}]}}}
+
+    # wifi always, ethernet only when up
+    - network:
+        poll-interval: 5000
+        content:
+          map:
+            conditions:
+              name == wlan0:
+                map:
+                  default: {string: {text: "net --", foreground: *dim, margin: 16, deco: *frame, on-click: &netclick "~/.config/yambar/scripts/panel.py wifi foot -o pad=11x11 --app-id=panel-wifi nmx"}}
+                  conditions:
+                    state == up && ssid != "": {string: {text: "net {quality}", margin: 16, deco: *frame, on-click: *netclick}}
+              name == eno1 && state == up:
+                string: {text: "net eth", margin: 16, deco: *frame, on-click: *netclick}
+    - label:
+        content: {empty: {left-margin: 1, deco: {stack: [{background: {color: *off}}, {overline: {size: 1, color: *rose}}, {underline: {size: 1, color: *rose}}]}}}
+
+    - script:
+        path: ~/.config/yambar/scripts/nits.sh
+        args: [watch]
+        content:
+          string:
+            text: "nit {nit}"
+            margin: 16
+            deco: *frame
+            on-click:
+              left: ~/.config/yambar/scripts/panel.py nits foot -o pad=11x17 --app-id=panel-nits /home/cathaysia/.config/yambar/scripts/nits-panel.py
+              wheel-up: ~/.config/yambar/scripts/nits.sh up
+              wheel-down: ~/.config/yambar/scripts/nits.sh down
+    - label:
+        content: {empty: {left-margin: 1, deco: {stack: [{background: {color: *off}}, {overline: {size: 1, color: *rose}}, {underline: {size: 1, color: *rose}}]}}}
+
+    - clock:
+        time-format: "%H:%M"
+        content:
+          string: {text: "{time}", margin: 16, deco: *frame, on-click: /home/cathaysia/.config/dragonfruit/calendar-panel.sh}
+    - label:
+        content: {empty: {left-margin: 1, deco: {background: {color: *rose}}}}

@@ -1,0 +1,33 @@
+diff -ru gtklock-4.0.0/src/window.c gtklock-patch/src/window.c
+--- a/src/window.c	2024-10-21 16:29:53.000000000 -0400
++++ b/src/window.c	2026-11-22 20:27:06.555219134 -0500
+@@ -142,6 +142,20 @@
+ 	return G_SOURCE_REMOVE;
+ }
+ 
++static gboolean window_pw_leave_done(gpointer data) {
++	g_application_quit(G_APPLICATION(gtklock->app));
++	return G_SOURCE_REMOVE;
++}
++
++static gboolean window_pw_success(gpointer data) {
++	for(guint idx = 0; idx < gtklock->windows->len; idx++) {
++		struct Window *w = g_array_index(gtklock->windows, struct Window *, idx);
++		gtk_style_context_add_class(gtk_widget_get_style_context(w->window), "leaving");
++	}
++	g_timeout_add(450, window_pw_leave_done, NULL);
++	return G_SOURCE_REMOVE;
++}
++
+ static gpointer window_pw_wait(gpointer data) {
+ 	struct Window *ctx = data;
+ 	const char *password = gtk_entry_get_text((GtkEntry*)ctx->input_field);
+@@ -152,7 +166,7 @@
+ 				g_main_context_invoke(NULL, window_pw_failure, ctx);
+ 				return NULL;
+ 			case PW_SUCCESS:
+-				g_application_quit(G_APPLICATION(gtklock->app));
++				g_main_context_invoke(NULL, window_pw_success, ctx);
+ 				return NULL;
+ 			case PW_ERROR:
+ 				{

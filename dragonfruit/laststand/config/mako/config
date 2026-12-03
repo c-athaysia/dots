@@ -1,0 +1,28 @@
+font=IPAMincho 13px
+background-color=#0F0202
+text-color=#D8C4C4
+border-color=#8F686A
+border-size=3
+border-radius=0
+progress-color=over #2A1213
+width=420
+padding=13
+margin=13
+outer-margin=0
+anchor=bottom-right
+layer=overlay
+icons=0
+format=%s  <span color="#978585">%b</span>
+default-timeout=10000
+group-by=app-name
+
+[urgency=low]
+default-timeout=5000
+format=<span color="#978585">%s  %b</span>
+
+[urgency=critical]
+default-timeout=0
+border-color=#B0585C
+
+[grouped]
+format=%s <span color="#59393B">%g</span>  <span color="#978585">%b</span>
